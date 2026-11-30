@@ -1,0 +1,142 @@
+I. Khái niệm về vector và ma trận
+
+1. Vector và vec
+
+Vector là danh sách các scalar (hay các giá trị số), chúng biểu diễn một điểm trong một không gian.
+Một không gian vector có thể được xác định bằng bộ các vector cơ sở của không gian đó.
+Các vector cơ sở là các vector mà bất kì vector nào trong không gian mà nó đại diện để có thể biểu diễn dưới dạng của các vector cơ sở.
+Ví dụ:
+u và v là các vector đơn vị của không gian S. x là một vector bất kì trong không gian S thì x = au + bv.
+
+2. Ma trận
+
+Ma trận là danh sách các vector. Ma trận có thể biểu diễn một trong hai đối tượng sau:
+- tập hợp các điểm trong không gian (ví dụ: một ma trận M có kích thước m x n là tập hợp của m điểm dữ liệu trong không gian n chiều)
+- một phép biến đổi tuyến tính (ví dụ: một ma trận M có kích thước m x n là một phép biến đổi dữ liệu từ không gian m chiều sang không gian n chiều)
+
+Ma trận đơn vị I = 0 1 0 ... 0 0
+                   0 0 1 ... 0 0
+                   .............
+                   0 0 0 ... 1 0
+                   0 0 0 ....0 1
+
+II. Các thông tin về ma trận như hạng, chiều,.... và các phép toán trên vector và ma trận
+
+1. Ma trận
+
+- Kích thước của ma trận M (m x n): m hàng và n cột
+- Hạng (rank) của một ma trận là số lượng hàng của ma trận sao cho không có hàng nào được nội suy ra từ hàng khác.
+
+Ví dụ:
+A = 1 2 3
+    1 4 2
+    2 4 6
+
+có hạng là 2 do A[2] = 2 * A[0]
+
+III. Định thức
+
+Định thức của ma trận A hay det(A) là một giá trị cho biết mức độ biến đổi đầu vào khi sử dụng A như là một phép biến đổi tuyết tính. 
+
+Ví dụ:
+- Nếu det(A) = 5, phép biến đổi tuyến tính A kéo dãn đối tượng đầu vào lớn gấp 5 lần
+- Nếu det(A) = 0, phép biến đổi tuyến tính A làm biến mất input ở đầu ra.
+- Nếu det(A) = -5, phép biến đổi tuyến tính A vừa kéo dãn và vừa lật đối tượng đầu vào
+
+Bản thân A cũng có thể áp dụng lên bộ vector cơ sở để biến đổi cả không gian như kéo dãn, lật, xoay và chúng ta có thể sử dụng định thức để nhận biết việc này.
+
+IV.  Các đặc tính cơ bản của ma trận như Singular (kì dị) và Non Singular (không kì dị)
+
+Hệ phương trình
+
+A11X1 + A12X2 + ... + A1nXn + A1(n+1) = 0
+A21X1 + A22X2 + ... + A2nXn + A2(n+1) = 0
+.........................................
+Am1Xn + Am2Xn + ... + AmnXn + Am(n+1) = 0
+
+có thể được biểu diễn dưới dạng ma trận như sau:
+
+A * X = 0
+trong đó:
+A: R(m, n+1)
+X: R(n+1, 1), X có dạng (x1, x2, ...xn, 1)
+
+Khi hệ phương trình vô nghiệm hoặc có vô số nguyện, ta nói A là một ma trận kì dị (hay singular)
+Khi hệ phương trình có một nghiệm duy nhất, ta nói A là một ma trận không kì dị (hay non singular)
+
+Có 3 khả năng xảy ra đối với hệ phương trình:
+- Vô nghiệm: khi đó, A được gọi là một ma trận kì dị (hay singular)
+- Có một nghiệm duy nhất: khi đó, A được gọi là một ma trận không kì dị (hay non singular)
+- Có vô số nghiệm: khi đó A được gọi là một ma trận kì dị (hay singular) và rank(A) < shape(A).row và det(A) = 0
+
+V. Đặc tính của ma trận khi sử dụng nó như là một phép biến đổi tuyến tính -> trị riêng và vector riêng của ma trận
+
+Khi sử dụng một ma trận A như là một phép biến đổi tuyến tính, tồn tại một phương trong không gian mà tại đó, đầu ra và đầu vào luôn cùng phương, chúng chỉ bị kéo dãn (hoặc bị lật).
+
+- Phương bất biến đó được biểu diễn bằng tập các vector riêng của A (hay eigenvectors of A)
+- Giá trị kéo dãn input được đại diện bởi giá trị riêng (hay eigenvalue of A)
+
+Cách tìm trị riêng và vector riêng
+
+Do X và A * X cùng phương:
+=> A * X = kI * X có vô số nghiệm (có nghĩa là có vô số đầu ra A * X có cùng phương)
+<=> (A - kI) * X (1) có vô số nghiệm
+<=> det(A - kI) = 0 (2)
+Giải phương trình (2) => ta tìm được trị riêng k
+
+Thay k vào (1) và giải hệ phương trình tìm X => X là các vector riêng
+
+VI.  Singular Value Decomposition và PCA
+
+1. Singular Value Decomposition (SVD)
+
+Với mọi ma trận A, ta đều có thể phân rã thành tích: A = S * 
+
+2. Principle Composition Analysis (PCA)
+
+Nhiệm vụ:
+Coi ma trận A là một đám mây dữ liệu trong không gian n chiều.
+Tìm X sao cho A' = A * X với kích thước của A' nhỏ hơn A và A' giữ được nhiều đặc tính của A nhất có thể
+
+Phương pháp:
+
+Bước 1: Tính ma trận hiệp phương sai của A hay cov(A)
+C = cov(A) cho ta biết những đặc tính nào của A đồng / nghịch với biến còn lại và mức độ đồng / nghịch ra sao.
+- C[i][j] < 0: đặc tính i nghịch đặc tính j
+- C[i][j] > 0: đặc tính i đồng đặc tính j
+- C[i][j] ~ 0: đặc tính i độc lập với đặc tính j
+
+Bước 2: Tìm các cặp vector riêng và trị riêng của cov(A)
+C là ma trận đối xứng (do C[i][j] = C[j][i])
+
+Bước 3: Chọn ra k cặp có trị riêng lớn nhất (đây là những phương mà dữ liệu bị kéo dãn nhiều nhất - đặc trưng mạnh nhất theo các phương này)
+
+Bước 4: Từ k vector riêng, tạo thành ma trận biến đổi X, tính ma trận đầu ra A' = A * X
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
